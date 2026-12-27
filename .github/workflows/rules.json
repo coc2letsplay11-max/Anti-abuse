@@ -1,0 +1,34 @@
+{
+  "rules": [
+    {
+      "id": "OBFUSCATION_EVAL",
+      "severity": "HIGH",
+      "description": "Verwendung von eval() oder exec() erkannt (oft genutzt für versteckten Schadcode).",
+      "pattern": "\\b(eval|exec|Function)\\s*\\("
+    },
+    {
+      "id": "NETWORK_EXFILTRATION",
+      "severity": "MEDIUM",
+      "description": "Externe HTTP-Anfragen oder WebSockets gefunden (mögliches Tracking/Datenabfluss).",
+      "pattern": "(fetch\\(|XMLHttpRequest|axios\\.|requests\\.(get|post)|urllib|http:\\/\\/|https:\\/\\/)"
+    },
+    {
+      "id": "ENCODED_PAYLOAD",
+      "severity": "HIGH",
+      "description": "Base64-Dekodierung erkannt (versteckt oft unerwünschte URLs oder Befehle).",
+      "pattern": "(atob\\(|base64\\.b64decode|Buffer\\.from\\(.*'base64'\\))"
+    },
+    {
+      "id": "SYSTEM_ACCESS",
+      "severity": "CRITICAL",
+      "description": "Zugriff auf Systemprozesse oder Shell-Befehle erkannt.",
+      "pattern": "(child_process|os\\.system|subprocess\\.|shell_exec)"
+    },
+    {
+      "id": "TRACKING_COOKIES",
+      "severity": "LOW",
+      "description": "Zugriff auf Browser-Speicher oder Cookies (mögliches User-Tracking).",
+      "pattern": "(document\\.cookie|localStorage\\.setItem|sessionStorage)"
+    }
+  ]
+}
